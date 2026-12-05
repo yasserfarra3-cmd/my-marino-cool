@@ -67,7 +67,7 @@
         <nav aria-label="Main">
           <a href="index.html"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
           <a href="products.html"><span class="ar">المنتجات</span><span class="en">Products</span></a>
-          <a href="offers.html"><span class="ar">العروض</span><span class="en">Offers</span></a>
+          <a href="offers.html"><span class="ar">الضمان</span><span class="en">Guarantee</span></a>
           <a href="order.html" aria-current="page"><span class="ar">اطلب</span><span class="en">Order</span></a>
           <a href="about.html"><span class="ar">عنّا</span><span class="en">About</span></a>
         </nav>
@@ -152,7 +152,7 @@
         <h4><span class="ar">تسوّق</span><span class="en">Shop</span></h4>
         <ul>
           <li><a href="products.html"><span class="ar">كل المنتجات</span><span class="en">All products</span></a></li>
-          <li><a href="offers.html"><span class="ar">العروض</span><span class="en">Offers</span></a></li>
+          <li><a href="offers.html"><span class="ar">الضمان</span><span class="en">Guarantee</span></a></li>
           <li><a href="order.html"><span class="ar">اطلب</span><span class="en">Order</span></a></li>
           <li><a href="about.html"><span class="ar">عنّا</span><span class="en">About us</span></a></li>
         </ul>
@@ -195,7 +195,7 @@
   function items() {
     var list = [];
     if (!P) return list;
-    list.push({ key: 'bundle', name_ar: P.bundle.name_ar, name_en: P.bundle.name_en, price: P.bundle.price, qty: qty('bundle') });
+    if (P.bundle) list.push({ key: 'bundle', name_ar: P.bundle.name_ar, name_en: P.bundle.name_en, price: P.bundle.price, qty: qty('bundle') });
     P.products.forEach(function (p) { list.push({ key: p.id, name_ar: p.name_ar, name_en: p.name_en, price: p.price, qty: qty(p.id), size: p.size }); });
     return list.filter(function (i) { return i.qty > 0; });
   }
@@ -220,7 +220,7 @@
     var cart = readCart();
     qtyInputs().forEach(function (i) { cart[i.id.slice(2)] = parseInt(i.value, 10) || 0; });
 
-    var all = [{ id: 'bundle', name_ar: P.bundle.name_ar, name_en: P.bundle.name_en, price: P.bundle.price, size: '', img: 'images/hair_serum.jpg', was: P.bundle.was }]
+    var all = (P.bundle ? [{ id: 'bundle', name_ar: P.bundle.name_ar, name_en: P.bundle.name_en, price: P.bundle.price, size: '', img: 'images/hair_serum.jpg', was: P.bundle.was }] : [])
       .concat(P.products.map(function (p) { return { id: p.id, name_ar: p.name_ar, name_en: p.name_en, price: p.price, size: p.size, img: 'images/' + p.id + '.jpg' }; }));
     // Items already in the cart first.
     all.sort(function (a, b) { return ((cart[b.id] || 0) > 0) - ((cart[a.id] || 0) > 0); });
