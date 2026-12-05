@@ -1,0 +1,62 @@
+{
+  "_help": "Edit the numbers here, then upload this file again. Use null for a price you haven't set yet; the site shows 'Ask us' for it. whatsapp: country code + number, digits only, e.g. 201012345678. delivery: one entry per area shown on the order page; null means the fee is confirmed on WhatsApp.",
+  "whatsapp": "201022449469",
+  "order_alerts_to": "201033878296",
+  "delivery": [
+    {
+      "id": "zayed_october",
+      "name_ar": "الشيخ زايد و6 أكتوبر",
+      "name_en": "Sheikh Zayed & 6th of October",
+      "fee": 50
+    },
+    {
+      "id": "cairo_giza",
+      "name_ar": "باقي القاهرة والجيزة",
+      "name_en": "Rest of Cairo & Giza",
+      "fee": null
+    }
+  ],
+  "bundle": {
+    "name_en": "Full hair care set (shampoo, conditioner, mask, serum)",
+    "name_ar": "مجموعة العناية الكاملة بالشعر (شامبو، بلسم، ماسك، سيروم)",
+    "price": 600,
+    "was": 805
+  },
+  "products": [
+    {
+      "id": "anti_dandruff",
+      "name_en": "Anti-Dandruff Shampoo",
+      "name_ar": "شامبو ضد القشرة",
+      "size": "480 ml",
+      "price": 250
+    },
+    {
+      "id": "shampoo",
+      "name_en": "Shampoo",
+      "name_ar": "شامبو",
+      "size": "480 ml",
+      "price": 220
+    },
+    {
+      "id": "conditioner",
+      "name_en": "Conditioner",
+      "name_ar": "بلسم",
+      "size": "480 ml",
+      "price": 180
+    },
+    {
+      "id": "hair_mask",
+      "name_en": "Hair Cream Mask",
+      "name_ar": "ماسك كريمي للشعر",
+      "size": "500 ml",
+      "price": 180
+    },
+    {
+      "id": "hair_serum",
+      "name_en": "Hair Serum",
+      "name_ar": "سيروم للشعر",
+      "size": "100 g",
+      "price": 225
+    }
+  ]
+}

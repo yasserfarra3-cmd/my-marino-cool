@@ -1,0 +1,10 @@
+# Local tool state (recreated automatically)
+.wrangler/
+node_modules/
+.claude/
+.dev.vars
+.env*
+
+# OS files
+Thumbs.db
+.DS_Store

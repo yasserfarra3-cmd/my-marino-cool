@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-marino-cool",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-03",
+  // Kept in sync with the dashboard; GREENAPI_TOKEN is a dashboard secret.
+  "vars": {
+    "GREENAPI_ID": "710722797643",
+    "GREENAPI_URL": "https://7107.api.greenapi.com"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "my-marino-cool-site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-marino-cool-orders",
+      "database_id": "5f063972-9b5e-4445-b5ab-36cd2d8374b1"
+    }
+  ]
+}

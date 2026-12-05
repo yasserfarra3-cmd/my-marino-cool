@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order · My Marino Cool</title>
+<meta name="description" content="اطلب منتجات My Marino Cool والدفع عند الاستلام. Order My Marino Cool products, cash on delivery.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Marino Cool">
+<meta property="og:title" content="Order · My Marino Cool">
+<meta property="og:description" content="اطلب منتجات My Marino Cool والدفع عند الاستلام. Order My Marino Cool products, cash on delivery.">
+<meta property="og:locale" content="ar_EG">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="lang.css">
+<style>
+.order-list { display: grid; gap: 12px; }
+.line {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 18px; display: grid; gap: 12px;
+  grid-template-columns: 1fr auto; align-items: center;
+}
+.line h3 { margin: 0; font-family: var(--latin); font-size: 22px; color: var(--forest); line-height: 1.2; }
+.line .meta { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.line input[type="number"] {
+  width: 84px; font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 10px; background: #fff; color: var(--ink); text-align: center;
+}
+.form { display: grid; gap: 14px; margin-top: 8px; }
+.form label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; color: var(--forest); }
+.form input, .form select, .form textarea {
+  font: inherit; font-weight: 400; color: var(--ink); background: #fff;
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%;
+}
+.form textarea { min-height: 84px; resize: vertical; }
+.summary {
+  background: var(--sage); border-radius: 18px; padding: 20px 22px;
+  display: grid; gap: 8px; margin-top: 18px; font-variant-numeric: tabular-nums;
+}
+.summary .row { display: flex; justify-content: space-between; gap: 12px; }
+.summary .total { font-size: 22px; font-weight: 700; color: var(--forest); border-top: 1px dashed #b9c8b5; padding-top: 10px; }
+.err { color: #9a2b2b; font-size: 15px; min-height: 1.5em; }
+.submit {
+  font: inherit; font-size: 17px; font-weight: 700; border: 0; cursor: pointer;
+  background: var(--forest); color: var(--forest-ink); border-radius: 999px; padding: 14px 24px;
+  justify-self: start;
+}
+.submit:hover { background: #173a2b; }
+.submit:disabled { opacity: 0.5; cursor: not-allowed; }
+.note { color: var(--muted); font-size: 14px; margin: 0; }
+</style>
+</head>
+<body>
+<div id="app" data-lang="ar" dir="rtl" lang="ar">
+  <div class="announce"><span class="ar">توصيل لزايد و6 أكتوبر بـ <b>50 ج.م</b> · الدفع عند الاستلام · منتجات مسجلة في هيئة الدواء المصرية</span><span class="en">Delivery to Zayed &amp; October for <b>EGP 50</b> · Cash on delivery · Registered with the Egyptian Drug Authority</span></div>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="brand" href="index.html" aria-label="My Marino Cool home">
+        <span class="mark">M</span>
+        <span class="brand-name">My Marino cool<small>Natural cosmetic</small></span>
+      </a>
+      <div class="header-right">
+        <nav aria-label="Main">
+          <a href="index.html"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+          <a href="products.html"><span class="ar">المنتجات</span><span class="en">Products</span></a>
+          <a href="offers.html"><span class="ar">العروض</span><span class="en">Offers</span></a>
+          <a href="order.html" aria-current="page"><span class="ar">اطلب</span><span class="en">Order</span></a>
+          <a href="about.html"><span class="ar">عنّا</span><span class="en">About</span></a>
+        </nav>
+        <a class="cart-btn" href="order.html" aria-label="Cart / السلة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="count" data-cart-count hidden>0</span></a>
+        <button class="lang" type="button" data-set-lang><span class="ar">English</span><span class="en">عربي</span></button>
+        <a class="cta gold head-cta" href="order.html"><span class="ar">اطلب الآن</span><span class="en">Order now</span></a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+
+    <div class="page-hero" id="checkout-hero">
+      <h1><span class="ar">سلة المشتريات</span><span class="en">Your cart</span></h1>
+      <p><span class="ar">راجعي منتجاتك، اكتبي بياناتك، وأكّدي الطلب. الدفع عند الاستلام.</span><span class="en">Review your items, enter your details and confirm your order. Cash on delivery.</span></p>
+    </div>
+  </div>
+
+  <section style="padding-top:0" id="done" hidden>
+    <div class="wrap">
+      <div class="done">
+        <div class="done-ic" aria-hidden="true">✓</div>
+        <h1><span class="ar">تم استلام طلبك بنجاح</span><span class="en">Your order was placed successfully</span></h1>
+        <p class="done-no"><span class="ar">رقم الطلب</span><span class="en">Order number</span> <b id="done-no"></b></p>
+        <p><span class="ar">هنتواصل معاكي على رقم</span><span class="en">We'll contact you on</span> <b id="done-phone" dir="ltr"></b> <span class="ar">قريب لتأكيد ميعاد التوصيل. الدفع كاش عند الاستلام.</span><span class="en">shortly to confirm the delivery time. Pay cash on delivery.</span></p>
+        <ul class="done-items" id="done-items"></ul>
+        <div class="done-total"><span class="ar">الإجمالي</span><span class="en">Total</span> <b id="done-total"></b></div>
+        <a class="cta" href="index.html"><span class="ar">كمّلي التسوق</span><span class="en">Continue shopping</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="checkout">
+    <div class="wrap">
+      <div class="head"><h2><span class="ar">المنتجات</span><span class="en">Items</span></h2></div>
+      <div class="order-list" id="items"></div>
+
+      <div class="head" style="margin-top:36px"><h2><span class="ar">بياناتك</span><span class="en">Your details</span></h2></div>
+      <form class="form" id="order-form" novalidate>
+        <input id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none">
+        <label><span class="ar">الاسم</span><span class="en">Name</span>
+          <input id="f-name" name="name" autocomplete="name" required>
+        </label>
+        <label><span class="ar">رقم الموبايل</span><span class="en">Mobile number</span>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+        </label>
+        <label><span class="ar">المنطقة</span><span class="en">Area</span>
+          <select id="f-area" name="area"></select>
+          <span class="note"><span class="ar">التوصيل حاليًا داخل القاهرة والجيزة بس.</span><span class="en">We currently deliver within Cairo &amp; Giza only.</span></span>
+        </label>
+        <label><span class="ar">العنوان بالتفصيل</span><span class="en">Full address</span>
+          <textarea id="f-address" name="address" required></textarea>
+        </label>
+        <label><span class="ar">ملاحظات (اختياري)</span><span class="en">Notes (optional)</span>
+          <textarea id="f-notes" name="notes"></textarea>
+        </label>
+      </form>
+
+      <div class="summary" aria-live="polite">
+        <div class="row"><span><span class="ar">المنتجات</span><span class="en">Items</span></span><span id="sum-items"></span></div>
+        <div class="row"><span><span class="ar">التوصيل</span><span class="en">Delivery</span></span><span id="sum-delivery"></span></div>
+        <div class="row total"><span><span class="ar">الإجمالي</span><span class="en">Total</span></span><span id="sum-total"></span></div>
+      </div>
+
+      <p class="err" id="err" role="alert"></p>
+      <button class="submit" id="submit" type="button" form="order-form"><span class="ar">تأكيد الطلب</span><span class="en">Confirm order</span></button>
+      <p class="note" style="margin-top:12px"><span class="ar">الدفع عند الاستلام. هنكلمك لتأكيد الطلب وميعاد التوصيل.</span><span class="en">Cash on delivery. We'll call you to confirm your order and delivery time.</span></p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    </div>
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="My Marino Cool home">
+          <span class="mark">M</span>
+          <span class="brand-name">My Marino cool<small>Natural cosmetic</small></span>
+        </a>
+        <p><span class="ar">منتجات طبيعية للعناية بالشعر بخلاصات نباتية وزيوت طبيعية. مسجلة في هيئة الدواء المصرية ومصنّعة في مصر.</span><span class="en">Natural hair care with plant extracts and natural oils. Registered with the Egyptian Drug Authority and made in Egypt.</span></p>
+      </div>
+      <div>
+        <h4><span class="ar">تسوّق</span><span class="en">Shop</span></h4>
+        <ul>
+          <li><a href="products.html"><span class="ar">كل المنتجات</span><span class="en">All products</span></a></li>
+          <li><a href="offers.html"><span class="ar">العروض</span><span class="en">Offers</span></a></li>
+          <li><a href="order.html"><span class="ar">اطلب</span><span class="en">Order</span></a></li>
+          <li><a href="about.html"><span class="ar">عنّا</span><span class="en">About us</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span class="ar">تواصل معانا</span><span class="en">Contact</span></h4>
+        <ul>
+          <li><a href="https://wa.me/201022449469" target="_blank" rel="noopener"><span class="ar">واتساب</span><span class="en">WhatsApp</span>: <span dir="ltr">0102 244 9469</span></a></li>
+          <li><a href="https://www.facebook.com/share/19gTvjLNWv/" target="_blank" rel="noopener"><span class="ar">فيسبوك</span><span class="en">Facebook</span></a></li>
+          <li><span class="ar">التوصيل: القاهرة والجيزة</span><span class="en">Delivery: Cairo &amp; Giza</span></li>
+          <li><span class="ar">الدفع عند الاستلام</span><span class="en">Cash on delivery</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">© 2026 My Marino Cool · <span class="ar">كل الحقوق محفوظة</span><span class="en">All rights reserved</span></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var P = null;
+  var loadError = false;
+
+  function lang() { return app.getAttribute('data-lang'); }
+  function t(ar, en) { return '<span class="ar">' + ar + '</span><span class="en">' + en + '</span>'; }
+  function money(v) { return v == null ? t('السعر يتأكد معاكي', 'Price confirmed by phone') : t(v + ' ج.م', 'EGP ' + v); }
+  function setErr(msg) { document.getElementById('err').innerHTML = msg || ''; }
+
+  function setLang(l) {
+    app.setAttribute('data-lang', l);
+    app.setAttribute('lang', l);
+    app.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+    try { localStorage.setItem('mmc-lang', l); } catch (e) {}
+    render();
+  }
+
+  function qtyInputs() { return document.querySelectorAll('#items input[type="number"]'); }
+
+  function items() {
+    var list = [];
+    if (!P) return list;
+    list.push({ key: 'bundle', name_ar: P.bundle.name_ar, name_en: P.bundle.name_en, price: P.bundle.price, qty: qty('bundle') });
+    P.products.forEach(function (p) { list.push({ key: p.id, name_ar: p.name_ar, name_en: p.name_en, price: p.price, qty: qty(p.id), size: p.size }); });
+    return list.filter(function (i) { return i.qty > 0; });
+  }
+
+  function qty(key) {
+    var el = document.getElementById('q_' + key);
+    var n = el ? parseInt(el.value, 10) : 0;
+    return isNaN(n) || n < 0 ? 0 : n;
+  }
+
+  // The cart lives in the browser (localStorage "mmc-cart": { productId: qty }) and is shared with every page via site.js.
+  function readCart() { try { return JSON.parse(localStorage.getItem('mmc-cart') || '{}') || {}; } catch (e) { return {}; } }
+  function writeCart() {
+    var c = {};
+    qtyInputs().forEach(function (i) { var n = parseInt(i.value, 10); if (n > 0) c[i.id.slice(2)] = Math.min(n, 50); });
+    try { localStorage.setItem('mmc-cart', JSON.stringify(c)); } catch (e) {}
+    if (window.MMCCart) window.MMCCart.refresh();
+  }
+
+  function render() {
+    if (!P) return;
+    var cart = readCart();
+    qtyInputs().forEach(function (i) { cart[i.id.slice(2)] = parseInt(i.value, 10) || 0; });
+
+    var all = [{ id: 'bundle', name_ar: P.bundle.name_ar, name_en: P.bundle.name_en, price: P.bundle.price, size: '', img: 'images/hair_serum.jpg', was: P.bundle.was }]
+      .concat(P.products.map(function (p) { return { id: p.id, name_ar: p.name_ar, name_en: p.name_en, price: p.price, size: p.size, img: 'images/' + p.id + '.jpg' }; }));
+    // Items already in the cart first.
+    all.sort(function (a, b) { return ((cart[b.id] || 0) > 0) - ((cart[a.id] || 0) > 0); });
+
+    var html = '';
+    var shownOthers = false;
+    all.forEach(function (p) {
+      var q = cart[p.id] || 0;
+      if (!q && !shownOthers) {
+        shownOthers = true;
+        html += '<p class="cart-sub">' + t('أضيفي كمان', 'Add more') + '</p>';
+      }
+      html += '<article class="line' + (q ? ' in-cart' : '') + '">' +
+        '<img class="thumb" src="' + p.img + '" alt="">' +
+        '<div><h3>' + t(p.name_ar, p.name_en) + '</h3><div class="meta">' + (p.size ? p.size + ' · ' : '') + money(p.price) +
+        (p.was ? ' <s>' + p.was + '</s>' : '') + '</div></div>' +
+        '<div class="step">' +
+          '<button type="button" data-k="' + p.id + '" data-d="-1" aria-label="' + (lang() === 'en' ? 'One less' : 'قلّل واحد') + '">−</button>' +
+          '<input type="number" min="0" max="50" inputmode="numeric" value="' + q + '" id="q_' + p.id + '" aria-label="' + (lang() === 'en' ? 'Quantity' : 'الكمية') + '">' +
+          '<button type="button" data-k="' + p.id + '" data-d="1" aria-label="' + (lang() === 'en' ? 'One more' : 'زوّد واحد') + '">+</button>' +
+        '</div></article>';
+    });
+    document.getElementById('items').innerHTML = html;
+    qtyInputs().forEach(function (i) { i.addEventListener('input', function () { writeCart(); updateSummary(); }); });
+    document.querySelectorAll('#items .step button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var el = document.getElementById('q_' + b.getAttribute('data-k'));
+        el.value = Math.max(0, Math.min(50, (parseInt(el.value, 10) || 0) + Number(b.getAttribute('data-d'))));
+        writeCart();
+        updateSummary();
+        el.closest('.line').classList.toggle('in-cart', Number(el.value) > 0);
+      });
+    });
+
+    var sel = document.getElementById('f-area');
+    var chosen = sel.value;
+    sel.innerHTML = P.delivery.map(function (d) {
+      var fee = d.fee == null ? (lang() === 'en' ? 'fee confirmed by phone' : 'المصاريف بتتأكد معاكي') : (lang() === 'en' ? 'EGP ' + d.fee : d.fee + ' ج.م');
+      return '<option value="' + d.id + '">' + (lang() === 'en' ? d.name_en : d.name_ar) + ' (' + fee + ')</option>';
+    }).join('');
+    if (chosen) sel.value = chosen;
+    updateSummary();
+  }
+
+  function area() {
+    var id = document.getElementById('f-area').value;
+    return P.delivery.filter(function (d) { return d.id === id; })[0] || P.delivery[0];
+  }
+  function deliveryFee() { return area().fee; }
+
+  function updateSummary() {
+    if (!P) return;
+    var list = items();
+    var incomplete = false;
+    var subtotal = 0;
+    list.forEach(function (i) {
+      if (i.price == null) incomplete = true; else subtotal += i.price * i.qty;
+    });
+    var fee = deliveryFee();
+    if (fee == null) incomplete = true;
+
+    document.getElementById('sum-items').innerHTML =
+      list.length ? (incomplete ? t('يتحدد لاحقًا', 'To be confirmed') : t(subtotal + ' ج.م', 'EGP ' + subtotal)) : t('٠', '0');
+    document.getElementById('sum-delivery').innerHTML = fee == null ? t('يتحدد لاحقًا', 'To be confirmed') : t(fee + ' ج.م', 'EGP ' + fee);
+    document.getElementById('sum-total').innerHTML =
+      (incomplete || !list.length) ? t('يتحدد لاحقًا', 'To be confirmed') : t((subtotal + fee) + ' ج.م', 'EGP ' + (subtotal + fee));
+  }
+
+  function validate() {
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var address = document.getElementById('f-address').value.trim();
+    if (!items().length) return t('اختار منتج واحد على الأقل.', 'Choose at least one product.');
+    if (!name) return t('اكتب اسمك.', 'Please enter your name.');
+    if (!/^[0-9+ ]{8,}$/.test(phone)) return t('اكتب رقم موبايل صحيح.', 'Please enter a valid mobile number.');
+    if (!address) return t('اكتب العنوان بالتفصيل.', 'Please enter your full address.');
+    return '';
+  }
+
+  // Text of a summary cell in the current language only (each cell holds an .ar and an .en span).
+  function shown(id) {
+    var el = document.getElementById(id);
+    var part = el.querySelector(lang() === 'en' ? '.en' : '.ar');
+    return (part || el).textContent;
+  }
+
+  function buildMessage(orderNo) {
+    var ar = lang() !== 'en';
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var address = document.getElementById('f-address').value.trim();
+    var notes = document.getElementById('f-notes').value.trim();
+    var areaLabel = ar ? area().name_ar : area().name_en;
+    var lines = [];
+    lines.push(ar ? 'طلب جديد من My Marino Cool' : 'New order from My Marino Cool');
+    if (orderNo) lines.push((ar ? 'رقم الطلب: #' : 'Order no: #') + orderNo);
+    lines.push((ar ? 'الاسم: ' : 'Name: ') + name);
+    lines.push((ar ? 'الموبايل: ' : 'Mobile: ') + phone);
+    lines.push((ar ? 'المنطقة: ' : 'Area: ') + areaLabel);
+    lines.push((ar ? 'العنوان: ' : 'Address: ') + address);
+    lines.push('');
+    lines.push(ar ? 'المنتجات:' : 'Items:');
+    items().forEach(function (i) {
+      lines.push('- ' + (ar ? i.name_ar : i.name_en) + ' × ' + i.qty +
+        (i.price == null ? '' : ' = ' + (i.price * i.qty) + (ar ? ' ج.م' : ' EGP')));
+    });
+    lines.push('');
+    lines.push((ar ? 'التوصيل: ' : 'Delivery: ') + shown('sum-delivery'));
+    lines.push((ar ? 'الإجمالي: ' : 'Total: ') + shown('sum-total'));
+    if (notes) lines.push((ar ? 'ملاحظات: ' : 'Notes: ') + notes);
+    return lines.join('\n');
+  }
+
+  // The "Order successful" screen the customer sees after confirming.
+  function showDone(orderNo, phone, list, totalText) {
+    var ar = lang() !== 'en';
+    document.getElementById('done-no').textContent = '#' + orderNo;
+    document.getElementById('done-phone').textContent = phone;
+    var ul = document.getElementById('done-items');
+    ul.textContent = '';
+    list.forEach(function (i) {
+      var li = document.createElement('li');
+      var a = document.createElement('span'); a.textContent = (ar ? i.name_ar : i.name_en) + ' × ' + i.qty;
+      var b = document.createElement('span'); b.textContent = i.price == null ? '' : (i.price * i.qty) + (ar ? ' ج.م' : ' EGP');
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+    document.getElementById('done-total').textContent = totalText;
+    document.getElementById('checkout').hidden = true;
+    document.getElementById('checkout-hero').hidden = true;
+    document.getElementById('done').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('submit').addEventListener('click', function () {
+    var problem = validate();
+    if (problem) { setErr(problem); return; }
+    if (!P) { setErr(t('ما قدرناش نحمّل الأسعار. حاولي تاني بعد شوية.', 'Could not load prices. Please try again shortly.')); return; }
+    setErr('');
+    var btn = this;
+    btn.disabled = true;
+
+    // Save the order on the server. The server stores it for the admin page and sends it to the shop's WhatsApp.
+    var payload = {
+      name: document.getElementById('f-name').value.trim(),
+      phone: document.getElementById('f-phone').value.trim(),
+      area: document.getElementById('f-area').value,
+      address: document.getElementById('f-address').value.trim(),
+      notes: document.getElementById('f-notes').value.trim(),
+      website: document.getElementById('f-website').value,
+      lang: lang(),
+      items: items().map(function (i) { return { id: i.key, qty: i.qty }; })
+    };
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    var summary = items();
+    var totalText = shown('sum-total');
+    fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (res) {
+        clearTimeout(timer);
+        btn.disabled = false;
+        if (!res || !res.id) {
+          setErr(t('حصلت مشكلة ومقدرناش نسجّل الطلب. حاولي تاني، أو كلّمينا على واتساب 01022449469.',
+                   'Something went wrong and your order was not placed. Please try again, or message us on WhatsApp 01022449469.'));
+          return;
+        }
+        try { localStorage.removeItem('mmc-cart'); } catch (e) {}
+        if (window.MMCCart) window.MMCCart.refresh();
+        showDone(res.id, payload.phone, summary, totalText);
+      });
+  });
+
+  document.getElementById('f-area').addEventListener('change', updateSummary);
+
+  document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(lang() === 'en' ? 'ar' : 'en'); });
+  });
+
+  var saved = 'ar';
+  try { saved = localStorage.getItem('mmc-lang') || 'ar'; } catch (e) {}
+  app.setAttribute('data-lang', saved);
+  app.setAttribute('lang', saved);
+  app.setAttribute('dir', saved === 'en' ? 'ltr' : 'rtl');
+
+  fetch('prices.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+    .then(function (data) {
+      P = data;
+      // order.html?add=shampoo makes sure that product is in the cart (links from other pages, shared links).
+      var add = new URLSearchParams(location.search).get('add');
+      if (add) {
+        var c = readCart();
+        if (!(c[add] > 0)) { c[add] = 1; try { localStorage.setItem('mmc-cart', JSON.stringify(c)); } catch (e) {} }
+        history.replaceState(null, '', location.pathname);
+      }
+      render();
+    })
+    .catch(function () {
+      loadError = true;
+      setErr(t('ما قدرناش نحمّل الأسعار. حاول تاني بعد شوية.', 'Could not load prices. Please try again shortly.'));
+    });
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

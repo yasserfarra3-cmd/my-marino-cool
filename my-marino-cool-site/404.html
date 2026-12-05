@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · My Marino Cool</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/lang.css">
+</head>
+<body>
+<div id="app" data-lang="ar" dir="rtl" lang="ar">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/" aria-label="My Marino Cool home">
+        <span class="mark">M</span>
+        <span class="brand-name">My Marino cool<small>Natural cosmetic</small></span>
+      </a>
+      <div class="header-right">
+        <button class="lang" type="button" data-set-lang><span class="ar">English</span><span class="en">عربي</span></button>
+      </div>
+    </header>
+
+    <div class="page-hero">
+      <h1><span class="ar">الصفحة دي مش موجودة</span><span class="en">This page doesn't exist</span></h1>
+      <p><span class="ar">يمكن الرابط اتغير. ارجعوا للرئيسية أو شوفوا منتجاتنا.</span><span class="en">The link may have changed. Go back home or browse our products.</span></p>
+      <p>
+        <a class="cta" href="/"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+        <a class="cta ghost" href="/products"><span class="ar">المنتجات</span><span class="en">Products</span></a>
+      </p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  function setLang(l) {
+    app.setAttribute('data-lang', l);
+    app.setAttribute('lang', l);
+    app.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+    try { localStorage.setItem('mmc-lang', l); } catch (e) {}
+  }
+  var saved = 'ar';
+  try { saved = localStorage.getItem('mmc-lang') || 'ar'; } catch (e) {}
+  setLang(saved);
+  document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLang(app.getAttribute('data-lang') === 'en' ? 'ar' : 'en'); });
+  });
+})();
+</script>
+</body>
+</html>

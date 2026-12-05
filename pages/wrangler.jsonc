@@ -1,0 +1,20 @@
+{
+  // Customer site on Cloudflare Pages: https://mymarinocool.pages.dev
+  // Deploy from this folder: npx wrangler pages deploy --force
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "mymarinocool",
+  "pages_build_output_dir": "../my-marino-cool-site",
+  "compatibility_date": "2026-11-03",
+  // Green-API instance that sends each order to the shop's WhatsApp. The token is a secret set in the dashboard (GREENAPI_TOKEN).
+  "vars": {
+    "GREENAPI_ID": "710722797643",
+    "GREENAPI_URL": "https://7107.api.greenapi.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-marino-cool-orders",
+      "database_id": "5f063972-9b5e-4445-b5ab-36cd2d8374b1"
+    }
+  ]
+}

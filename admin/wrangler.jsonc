@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "my-marino-cool-admin",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-03",
+  "observability": {
+    "enabled": true
+  },
+  // Same database as the customer site: the customer site writes orders, this admin site reads and updates them.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-marino-cool-orders",
+      "database_id": "5f063972-9b5e-4445-b5ab-36cd2d8374b1"
+    }
+  ]
+  // ADMIN_PASSWORD is a secret, set with: npx wrangler secret put ADMIN_PASSWORD
+}
