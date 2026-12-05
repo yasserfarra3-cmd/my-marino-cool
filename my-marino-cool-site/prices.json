@@ -16,19 +16,13 @@
       "fee": null
     }
   ],
-  "bundle": {
-    "name_en": "Full hair care set (shampoo, conditioner, mask, serum)",
-    "name_ar": "مجموعة العناية الكاملة بالشعر (شامبو، بلسم، ماسك، سيروم)",
-    "price": 600,
-    "was": 805
-  },
   "products": [
     {
       "id": "anti_dandruff",
       "name_en": "Anti-Dandruff Shampoo",
       "name_ar": "شامبو ضد القشرة",
       "size": "480 ml",
-      "price": 250
+      "price": 270
     },
     {
       "id": "shampoo",
@@ -42,7 +36,7 @@
       "name_en": "Conditioner",
       "name_ar": "بلسم",
       "size": "480 ml",
-      "price": 180
+      "price": 220
     },
     {
       "id": "hair_mask",
@@ -56,7 +50,7 @@
       "name_en": "Hair Serum",
       "name_ar": "سيروم للشعر",
       "size": "100 g",
-      "price": 225
+      "price": 240
     }
   ]
 }
