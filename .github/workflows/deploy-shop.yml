@@ -1,0 +1,33 @@
+# Publishes the shop (https://mymarinocool.pages.dev) to Cloudflare Pages,
+# including the order program in pages/functions.
+# Runs by itself when the shop's files change on main, or by hand from the Actions tab ("Run workflow").
+# Needs one repository secret: CLOUDFLARE_API_TOKEN (Settings > Secrets and variables > Actions).
+name: Publish shop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "my-marino-cool-site/**"
+      - "pages/**"
+      - "src/orders.js"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-shop
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Publish to Cloudflare Pages
+        working-directory: pages
+        run: npx --yes wrangler@4 pages deploy --branch main --force
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: fe868e5cd411d48662fed66a4d1fe806
